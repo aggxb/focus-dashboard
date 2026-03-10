@@ -1,0 +1,58 @@
+@import 'tailwindcss';
+@plugin 'daisyui';
+
+@utility container {
+  max-width: none;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 0.5rem;
+
+  @media (width >= 40rem) {
+    max-width: 38rem;
+  }
+  @media (width >= 48rem) {
+    max-width: 46rem;
+    padding: 0 1rem;
+  }
+  @media (width >= 64rem) {
+    max-width: 60rem;
+  }
+  @media (width >= 80rem) {
+    max-width: 78rem;
+  }
+  @media (width >= 96rem) {
+    max-width: 92rem;
+  }
+}
+
+@layer components {
+  .neon {
+    @apply border border-pink-300 bg-linear-to-b from-pink-300 to-pink-400;
+  }
+  .text-neon {
+    @apply bg-linear-to-b bg-clip-text text-transparent from-pink-300 to-pink-400;
+  }
+}
+
+@theme {
+  --animate-clock: clock 10s ease-in-out infinite;
+
+  @keyframes clock {
+    0% {
+      transform: rotate(0deg);
+    }
+    50% {
+      transform: rotate(65deg);
+    }
+    100% {
+      transform: rotate(0deg);
+    }
+  }
+}
+
+:root {
+  font-family: 'SF Pro Display', BlinkMacSystemFont, sans-serif;
+
+  color-scheme: dark;
+  background: var(--color-slate-950);
+}

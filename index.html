@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-br">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="./src/style.css">
+  <link rel="shortcut icon" href="./src/assets/icon.png" type="image/x-icon">
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/npm/@phosphor-icons/web@2.1.1/src/fill/style.css" />
+  <title>Focus Dashboard</title>
+</head>
+
+<body class="container grid grid-rows-[auto_1fr_auto] h-screen *:text-pink-50">
+  <header class="py-6 grid items-center border-b border-indigo-950">
+    <div class="flex gap-3 items-center">
+      <div class="text-5xl animate-clock">
+        <i class="ph ph-clock-countdown text-neon"></i>
+      </div>
+      <div>
+        <h1 class="text-2xl font-medium tracking-tight">Focus Dashboard</h1>
+        <p class="text-zinc-300">Seu lugar para focar e ser produtivo</p>
+      </div>
+    </div>
+  </header>
+  <main class="py-6 grid grid-rows-[auto_1fr_auto] gap-6">
+    <section class="flex gap-4 max-sm:grid max-sm:grid-cols-2 max-[32rem]:grid-cols-1 *:w-full *:md:hover-3d">
+      <div class="card card-xs shadow-sm shadow-indigo-950">
+        <div class="card-body bg-indigo-950 rounded-lg">
+          <i class="ph ph-target text-3xl bg-linear-to-b from-red-300 to-red-700 bg-clip-text text-transparent"></i>
+          <span id="total-sessions" class="text-4xl">0</span>
+          <p class="card-title text-lg text-zinc-300 grid items-end">Sessões concluídas (geral)</p>
+        </div>
+      </div>
+      <div class="card bg-base-100 card-xs shadow-sm shadow-indigo-950">
+        <div class="card-body bg-indigo-950 rounded-lg">
+          <i class="ph ph-clock text-3xl bg-linear-to-b from-cyan-300 to-cyan-600 bg-clip-text text-transparent"></i>
+          <span id="total-time" class="text-4xl">5h 21m</span>
+          <p class="card-title text-lg text-zinc-300 grid items-end">Tempo Focus</p>
+        </div>
+      </div>
+      <div class="card bg-base-100 card-xs shadow-sm shadow-indigo-950">
+        <div class="card-body bg-indigo-950 rounded-lg">
+          <i class="ph ph-lightning text-3xl bg-linear-to-b from-yellow-300 to-yellow-700 bg-clip-text text-transparent"></i>
+          <span id="daily-sessions" class="text-4xl">5</span>
+          <p class="card-title text-lg text-zinc-300 grid items-end">Sessões concluídas (hoje)</p>
+        </div>
+      </div>
+      <div class="card bg-base-100 card-xs shadow-sm shadow-indigo-950">
+        <div class="card-body bg-indigo-950 rounded-lg">
+          <i class="ph ph-trend-up text-3xl bg-linear-to-b from-emerald-200 to-emerald-700 bg-clip-text text-transparent"></i>
+          <span id="total-days" class="text-4xl">3</span>
+          <p class="card-title text-lg text-zinc-300 grid items-end">Dias focados</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="grid grid-cols-2 items-center gap-4 max-md:grid-cols-1">
+      <div class="card p-2 grid gap-8 items-center justify-center place-items-center bg-indigo-950 rounded-lg shadow-sm shadow-indigo-950">
+        <ul class="flex gap-2 mode-list *:data-active:bg-pink-400 *:data-active:hover:text-pink-200">
+          <li><button id="focus-mode-btn" class="py-1.5 px-2 not-disabled:hover:text-pink-300 data-active:bg-pink-500 rounded transition duration-300 ease-out cursor-pointer not-disabled focus-btn">Focus</button></li>
+          <li><button id="short-rest-mode-btn" class="py-1.5 px-2 not-disabled:hover:text-pink-300 data-active:bg-pink-500 rounded transition duration-300 ease-out cursor-pointer focus-btn">Pausa Curta</button></li>
+          <li><button id="long-rest-mode-btn" class="py-1.5 px-2 not-disabled:hover:text-pink-300 data-active:bg-pink-500 rounded transition duration-300 ease-out cursor-pointer focus-btn">Pausa Longa</button></li>
+        </ul>
+        <div class="radial-progress grid items-center justify-center place-items-center gap-2 text-pink-200 border border-pink-200/15" style="--value:100; --size:22rem; --thickness: 10px;" aria-valuenow="100" role="progressbar" id="timer-radial">
+          <p class="text-6xl text-neon" id="timer-display">00:00</p>
+        </div>
+        <div>
+          <button class="btn btn-circle" id="run-timer">
+            <i class="ph ph-play text-xl size-9.5 grid items-center neon rounded-full hover:brightness-110 transition duration-300 ease-out"></i>
+          </button>
+          <button class="btn btn-circle bg-gray-400 border-transparent hover:brightness-110 transition duration-300 ease-out" id="reset-timer">
+            <i class="ph ph-arrow-counter-clockwise text-xl"></i>
+          </button>
+        </div>
+      </div>
+      <div class="grid gap-4 h-fit">
+        <ul class="grid grid-cols-3 gap-2 mode-timer-list">
+          <li class="grid gap-2 py-4 px-2 bg-indigo-950 rounded-lg shadow-sm shadow-indigo-950">
+            <h2 class="text-lg font-medium">Focus</h2>
+            <div class="flex gap-1">
+              <label class="input input-primary bg-transparent border-0 rounded-xl">
+                <input type="number" min="0" max="720" class="grow text-end" id="focus-mode-inp">
+                min
+              </label>
+          </li>
+          <li class="grid gap-2 py-4 px-2 bg-indigo-950 rounded-lg shadow-sm shadow-indigo-950">
+            <h2 class="text-lg font-medium">Pausa Curta</h2>
+            <div class="flex gap-1">
+              <label class="input input-primary bg-transparent border-0 rounded-xl">
+                <input type="number" min="0" max="720" class="grow text-end" id="short-rest-mode-inp">
+                min
+              </label>
+          </li>
+          <li class="grid gap-2 py-4 px-2 bg-indigo-950 rounded-lg shadow-sm shadow-indigo-950">
+            <h2 class="text-lg font-medium">Pausa Longa</h2>
+            <div class="flex gap-1">
+              <label class="input input-primary bg-transparent  border-0 rounded-xl">
+                <input type="number" min="0" max="720" class="grow text-end" id="long-rest-mode-inp">
+                min
+              </label>
+          </li>
+        </ul>
+        <div class="py-4 px-2 grid gap-4 bg-indigo-950 rounded-lg shadow-sm shadow-indigo-950">
+          <div class="flex gap-2 justify-between items-center">
+            <h2 class="text-xl font-medium">Sessões de hoje</h2>
+            <ul class="flex gap-1 items-center" id="bullet-sessions">
+              <li class="size-4 rounded-full border border-pink-300"></li>
+              <li class="size-4 rounded-full border border-pink-300"></li>
+              <li class="size-4 rounded-full border border-pink-300"></li>
+              <li class="size-4 rounded-full border border-pink-300"></li>
+              <li class="size-4 rounded-full border border-pink-300"></li>
+              <span class="ml-2" id="more-sessions"></span>
+            </ul>
+          </div>
+        </div>
+        <div class="grid gap-4">
+          <iframe src="https://www.youtube.com/embed/videoseries?si=Uxbili0ryqt3cZs7&amp;list=PLrGHfWgqaVFvyJzDWJ3WvUIRPTjUZ3Fan" title="Own Melancholy Playlist" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen class="w-full h-60 max-md:w-full grayscale rounded-lg shadow-sm shadow-black"></iframe>
+          <p class="font-mono text-xs text-center grid items-end">uma playlist com algumas músicas que escuto durante meus períodos de foco 💡📚🎵</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="py-4 px-2 bg-indigo-950 rounded-lg shadow-sm shadow-indigo-950">
+      <h2 class="text-xl font-medium">Relatório Semanal</h2>
+      <div class="min-h-70"><canvas id="week-report-chart"></canvas></div>
+    </section>
+  </main>
+  <footer class="py-6 text-center border-t border-indigo-950">
+    <p class="text-xl">aggxb. <span id="year" class="text-neon"></span></p>
+  </footer>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>
